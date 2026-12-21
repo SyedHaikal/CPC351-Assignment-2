@@ -1,6 +1,7 @@
 setwd("C:/Users/usedr/Documents/Year 3 Sem 1/CPC351/Assignment 2")
 
 library(dplyr)
+library(tidyr)
 
 data2019 <- read.table("cars_2019.csv", header = TRUE, sep=",")
 data2020 <- read.table("cars_2020.csv", header = TRUE, sep=",")
@@ -241,3 +242,244 @@ print(southColour)
 eastColour <- table(regionColor$colour[regionColor$region=="East Malaysia"])
 eastColour <- sort(eastColour, decreasing=TRUE)
 print(eastColour)
+
+# Question 5--------------------------------------------------------------------
+
+brand2019 <- data.frame(brand = c(tolower(data2019$maker)))
+
+brand2020 <- data.frame(brand = c(tolower(data2020$maker)))
+
+brand2021 <- data.frame(brand = c(tolower(data2021$maker)))
+
+brand2022 <- data.frame(brand = c(tolower(data2022$maker)))
+
+brand2023 <- data.frame(brand = c(tolower(data2023$maker)))
+
+brand2024 <- data.frame(brand = c(tolower(data2024$maker)))
+
+brand2025 <- data.frame(brand = c(tolower(data2025$maker)))
+
+brand2026 <- data.frame(brand = c(tolower(data2026$maker)))
+
+origin_country <- data.frame(brand = c("abarth", "acura", "ak sportscar", "alfa romeo", "alpine", "allenbus",
+                                       "ariel leader", "aston martin", "audi", "aurus", "austin", "aveling barford",
+                                       "baic", "baw", "bentley", "beauford", "bison", "bmw", "boon koon",
+                                       "borgward", "bufori malaysia", "buick", "byd", "cadillac", "cam",
+                                       "carbodies", "caterham", "chana", "chery", "chevrolet", "chrysler",
+                                       "citroen", "daihatsu", "daimler", "datsun", "delorean", "denza", "dfsk",
+                                       "dodge", "dodge/commer", "dong feng", "ds automobiles", "eveasy", "farid",
+                                       "ferrari", "fiat", "foday", "ford", "foton", "gac", "gac aion", "gac motor",
+                                       "gac hyptec", "genesis", "gmc", "go auto", "golden dragon", "great wall",
+                                       "hicom", "higer", "hillman", "holden", "honda", "huanghai", "hummer",
+                                       "hycann", "hyundai", "ineos", "infiniti", "inokom", "isuzu", "jac",
+                                       "jaecoo", "jaguar", "jeep", "jetour", "jinbei", "jmc", "jms", "joylong",
+                                       "kia", "king long xiamen", "ktm", "lamborghini", "lancia", "land rover",
+                                       "leapmotor", "lepas", "levc", "lexus", "lincoln", "lotus", "mahindra",
+                                       "marcos", "maserati", "maxus", "mazda", "mclaren", "mercedes-maybach",
+                                       "mercedes benz", "mg", "mg rover", "microlino", "mini", "mitsubishi",
+                                       "mitsuoka", "morgan", "morris", "naza", "neta", "nissan", "omoda", "opel",
+                                       "perodua", "peugeot", "pinzgauer", "polestar", "pontiac", "porsche",
+                                       "proton", "renault", "rolls royce", "rox", "ruf", "saab", "seres",
+                                       "shineray", "skyworth", "smart", "ssangyong", "standard", "subaru",
+                                       "sutton", "suzuki", "tata", "td cars", "tesla", "togg", "toyota",
+                                       "tq wuling", "triumph", "vinfast", "volkswagen", "volvo", "weststar maxus",
+                                       "xiamen", "xinneng", "xpeng", "yangtse", "zeekr", "zxauto"),
+                             country_of_origin = c ("Italy", "Japan", "United Kingdom", "Italy", "France", "China",
+                                                    "United Kingdom", "United Kingdom", "Germany", "Russia", "United Kingdom",
+                                                    "United Kingdom", "China", "China", "United Kingdom", "United Kingdom",
+                                                    "China", "Germany", "Malaysia", "Germany", "Malaysia", "United States",
+                                                    "China", "United States", "Malaysia", "United Kingdom", "United Kingdom",
+                                                    "China", "China", "United States", "United States", "France", "Japan",
+                                                    "United Kingdom", "Japan", "United States", "China", "China",
+                                                    "United States", "United States", "China", "France", "China", "Malaysia",
+                                                    "Italy", "Italy", "China", "United States", "China", "China", "China",
+                                                    "China", "China", "South Korea", "United States", "Malaysia", "China",
+                                                    "China", "Malaysia", "China", "United Kingdom", "United States", "Japan",
+                                                    "China", "United States", "China", "South Korea", "United Kingdom", "Japan",
+                                                    "Malaysia", "Japan", "China", "China", "United Kingdom", "United States",
+                                                    "China", "China", "China", "China", "China", "South Korea", "China",
+                                                    "Austria", "Italy", "Italy", "United Kingdom", "China", "China",
+                                                    "United Kingdom", "Japan", "United States", "United Kingdom", "India",
+                                                    "United Kingdom", "Italy", "China", "Japan", "United Kingdom", "Germany",
+                                                    "Germany", "China", "China", "Switzerland", "United Kingdom", "Japan",
+                                                    "Japan", "United Kingdom", "United Kingdom", "Malaysia", "China", "Japan",
+                                                    "China", "Germany", "Malaysia", "France", "Austria", "Sweden",
+                                                    "United States", "Germany", "Malaysia", "France", "United Kingdom",
+                                                    "China", "Germany", "Sweden", "China", "China", "China", "Germany",
+                                                    "South Korea", "United Kingdom", "Japan", "Unknown", "Japan", "India",
+                                                    "Malaysia", "United States", "Turkey", "Japan", "China", "United Kingdom",
+                                                    "Vietnam", "Germany", "Sweden", "China", "China", "China", "China",
+                                                    "China", "China", "China"))
+
+brand2019_origin <- left_join(brand2019, origin_country, by = "brand")
+
+brand2020_origin <- left_join(brand2020, origin_country, by = "brand")
+
+brand2021_origin <- left_join(brand2021, origin_country, by = "brand")
+
+brand2022_origin <- left_join(brand2022, origin_country, by = "brand")
+
+brand2023_origin <- left_join(brand2023, origin_country, by = "brand")
+
+brand2024_origin <- left_join(brand2024, origin_country, by = "brand")
+
+brand2025_origin <- left_join(brand2025, origin_country, by = "brand")
+
+brand2026_origin <- left_join(brand2026, origin_country, by = "brand")
+
+country2019 <- c(table(brand2019_origin$country_of_origin))
+
+country2020 <- c(table(brand2020_origin$country_of_origin))
+
+country2021 <- c(table(brand2021_origin$country_of_origin))
+
+country2022 <- c(table(brand2022_origin$country_of_origin))
+
+country2023 <- c(table(brand2023_origin$country_of_origin))
+
+country2024 <- c(table(brand2024_origin$country_of_origin))
+
+country2025 <- c(table(brand2025_origin$country_of_origin))
+
+country2026 <- c(table(brand2026_origin$country_of_origin))
+
+percent2019 <- round(country2019/sum(country2019)*100, 4)
+
+percent2020 <- round(country2020/sum(country2020)*100, 4)
+
+percent2021 <- round(country2021/sum(country2021)*100, 4)
+
+percent2022 <- round(country2022/sum(country2022)*100, 4)
+
+percent2023 <- round(country2023/sum(country2023)*100, 4)
+
+percent2024 <- round(country2024/sum(country2024)*100, 4)
+
+percent2025 <- round(country2025/sum(country2025)*100, 4)
+
+percent2026 <- round(country2026/sum(country2026)*100, 4)
+
+par(mar = c(8, 4, 4, 2))
+
+bpCountry2019 <- barplot(percent2019, 
+                         names.arg=names(country2019),
+                         las = 2,
+                         cex.names = 0.8,
+                         xlab = "Country of Origin",
+                         ylab = "Percentage of Registered Vehicle",
+                         ylim = c(0, max(percent2019) * 1.15),
+                         main = "Total Vehicle Registered by Country of Origin in 2019",
+                         col=rainbow(length(country2019)))
+
+text(x = bpCountry2019, y = percent2019, labels = paste0(percent2019, "%"), pos = 3, cex = 0.5)
+
+bpCountry2020 <- barplot(percent2020, 
+                         names.arg=names(country2020),
+                         las = 2,
+                         cex.names = 0.8,
+                         xlab = "Country of Origin",
+                         ylab = "Percentage of Registered Vehicle",
+                         ylim = c(0, max(percent2020) * 1.15),
+                         main = "Total Vehicle Registered by Country of Origin in 2020",
+                         col=rainbow(length(country2020)))
+
+text(x = bpCountry2020, y = percent2020, labels = paste0(percent2020, "%"), pos = 3, cex = 0.5)
+
+bpCountry2021 <- barplot(percent2021, 
+                         names.arg=names(country2021),
+                         las = 2,
+                         cex.names = 0.8,
+                         xlab = "Country of Origin",
+                         ylab = "Percentage of Registered Vehicle",
+                         ylim = c(0, max(percent2021) * 1.15),
+                         main = "Total Vehicle Registered by Country of Origin in 2021",
+                         col=rainbow(length(country2021)))
+
+text(x = bpCountry2021, y = percent2021, labels = paste0(percent2021, "%"), pos = 3, cex = 0.5)
+
+bpCountry2022 <- barplot(percent2022, 
+                         names.arg=names(country2022),
+                         las = 2,
+                         cex.names = 0.8,
+                         xlab = "Country of Origin",
+                         ylab = "Percentage of Registered Vehicle",
+                         ylim = c(0, max(percent2022) * 1.15),
+                         main = "Total Vehicle Registered by Country of Origin in 2022",
+                         col=rainbow(length(country2022)))
+
+text(x = bpCountry2022, y = percent2022, labels = paste0(percent2022, "%"), pos = 3, cex = 0.5)
+
+bpCountry2023 <- barplot(percent2023, 
+                         names.arg=names(country2023),
+                         las = 2,
+                         cex.names = 0.8,
+                         xlab = "Country of Origin",
+                         ylab = "Percentage of Registered Vehicle",
+                         ylim = c(0, max(percent2023) * 1.15),
+                         main = "Total Vehicle Registered by Country of Origin in 2023",
+                         col=rainbow(length(country2023)))
+
+text(x = bpCountry2023, y = percent2023, labels = paste0(percent2023, "%"), pos = 3, cex = 0.5)
+
+bpCountry2024 <- barplot(percent2024, 
+                         names.arg=names(country2024),
+                         las = 2,
+                         cex.names = 0.8,
+                         xlab = "Country of Origin",
+                         ylab = "Percentage of Registered Vehicle",
+                         ylim = c(0, max(percent2024) * 1.15),
+                         main = "Total Vehicle Registered by Country of Origin in 2024",
+                         col=rainbow(length(country2024)))
+
+text(x = bpCountry2024, y = percent2024, labels = paste0(percent2024, "%"), pos = 3, cex = 0.5)
+
+
+bpCountry2025 <- barplot(percent2025, 
+                         names.arg=names(country2025),
+                         las = 2,
+                         cex.names = 0.8,
+                         xlab = "Country of Origin",
+                         ylab = "Percentage of Registered Vehicle",
+                         ylim = c(0, max(percent2025) * 1.15),
+                         main = "Total Vehicle Registered by Country of Origin in 2025",
+                         col=rainbow(length(country2025)))
+
+text(x = bpCountry2025, y = percent2025, labels = paste0(percent2025, "%"), pos = 3, cex = 0.5)
+
+
+bpCountry2026 <- barplot(percent2026, 
+                         names.arg=names(country2026),
+                         las = 2,
+                         cex.names = 0.8,
+                         xlab = "Country of Origin",
+                         ylab = "Percentage of Registered Vehicle",
+                         ylim = c(0, max(percent2026) * 1.15),
+                         main = "Total Vehicle Registered by Country of Origin in 2026",
+                         col=rainbow(length(country2026)))
+
+text(x = bpCountry2026, y = percent2026, labels = paste0(percent2026, "%"), pos = 3, cex = 0.5)
+
+temp2019 <- data.frame(
+  country = names(percent2019),
+  percent_2019 = as.numeric(percent2019)
+)
+
+temp2026 <- data.frame(
+  country = names(percent2026),
+  percent_2026 = as.numeric(percent2026)
+)
+
+change_2019_2026 <- full_join(temp2019, temp2026, by = "country") %>%
+  replace_na(list(percent_2019 = 0, percent_2026 = 0)) %>%
+  mutate(
+    percent_change = round(percent_2026 - percent_2019, 4)
+  ) %>%
+  arrange((desc(percent_change)))
+
+largest_gain <- max(change_2019_2026$percent_change)
+
+steep_decline <- min(change_2019_2026$percent_change)
+
+print(paste("Country with the largest percentage gain in the 2019 to 2026 period: ", change_2019_2026$country[change_2019_2026$percent_change==largest_gain]))
+
+print(paste("Country with steep decline in the 2019 to 2026 period: ", change_2019_2026$country[change_2019_2026$percent_change==steep_decline]))
