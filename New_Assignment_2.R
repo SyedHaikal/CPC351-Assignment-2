@@ -47,7 +47,7 @@ head(data2024$date_reg[nchar(data2024$date_reg) == 10], 3)
 head(data2025$date_reg, 3)
 head(data2026$date_reg, 3)
 
-# Confirm whether ALL rows in data2024 use "/" (no mixed formats)
+# Confirm whether all rows in data2024 use "/" (no mixed formats)
 all(grepl("/", data2024$date_reg))
 
 # Combine all 8 datasets into one data frame
@@ -79,7 +79,7 @@ parsed_dates <- rep(as.Date(NA), nrow(car_registration))
 parsed_dates[!slash_rows] <- as.Date(car_registration$date_reg[!slash_rows], format = "%Y-%m-%d")
 parsed_dates[slash_rows]  <- as.Date(car_registration$date_reg[slash_rows],  format = "%d/%m/%Y")
 
-# Save back to car_registration and create the 'year' column
+# Save back to car_registration
 car_registration$date_reg <- parsed_dates
 head(car_registration$date_reg, 3)
 
@@ -91,6 +91,8 @@ car_registration$year <- as.integer(format(car_registration$date_reg, "%Y"))
 # Create a state by year table
 state_year_tbl <- table(car_registration$state, car_registration$year)
 print(state_year_tbl)
+
+# Set default bar plot visual settings
 par(mar = c(5, 7, 4, 2))
 options(scipen = 999)
 
@@ -121,7 +123,7 @@ bp2 <- barplot(state2020, horiz=TRUE,
                xlim = c(0, max(state2020) * 1.15)
 )
 text(x = state2020,
-     y = bp1,
+     y = bp2,
      labels = state2020,
      pos = 4,
      cex = 0.8)
@@ -137,7 +139,7 @@ bp3 <- barplot(state2021, horiz=TRUE,
                xlim = c(0, max(state2021) * 1.15)
 )
 text(x = state2021,
-     y = bp1,
+     y = bp3,
      labels = state2021,
      pos = 4,
      cex = 0.8)
@@ -153,7 +155,7 @@ bp4 <- barplot(state2022, horiz=TRUE,
                xlim = c(0, max(state2022) * 1.15)
 )
 text(x = state2022,
-     y = bp1,
+     y = bp4,
      labels = state2022,
      pos = 4,
      cex = 0.8)
@@ -169,7 +171,7 @@ bp5 <- barplot(state2023, horiz=TRUE,
                xlim = c(0, max(state2023) * 1.15)
 )
 text(x = state2023,
-     y = bp1,
+     y = bp15
      labels = state2023,
      pos = 4,
      cex = 0.8)
@@ -185,7 +187,7 @@ bp6 <- barplot(state2024, horiz=TRUE,
                xlim = c(0, max(state2024) * 1.15)
 )
 text(x = state2024,
-     y = bp1,
+     y = bp6,
      labels = state2024,
      pos = 4,
      cex = 0.8)
@@ -201,7 +203,7 @@ bp7 <- barplot(state2025, horiz=TRUE,
                xlim = c(0, max(state2025) * 1.15)
 )
 text(x = state2025,
-     y = bp1,
+     y = bp7,
      labels = state2025,
      pos = 4,
      cex = 0.8)
@@ -217,7 +219,7 @@ bp8 <- barplot(state2026, horiz=TRUE,
                xlim = c(0, max(state2026) * 1.15)
 )
 text(x = state2026,
-     y = bp1,
+     y = bp8,
      labels = state2026,
      pos = 4,
      cex = 0.8)
