@@ -49,6 +49,16 @@ head(data2026$date_reg, 3)
 
 # Confirm whether ALL rows in data2024 use "/" (no mixed formats)
 all(grepl("/", data2024$date_reg))
+# Separate slash-formatted dates from hyphen-formatted dates
+slash_rows <- grepl("/", data2024$date_reg)
+# Parse the date row to standardize
+parsed_dates <- rep(as.Date(NA), nrow(data2024))
+parsed_dates[!slash_rows] <- as.Date(data2024$date_reg[!slash_rows], format = "%Y-%m-%d")
+parsed_dates[slash_rows]  <- as.Date(data2024$date_reg[slash_rows],  format = "%d/%m/%Y")
+
+# Insert formatted date back to date_reg
+data2024$date_reg <- parsed_dates
+head(data2024$date_reg, 3)
 
 # Combine all 8 datasets into one data frame
 car_registration <- rbind(data2019, data2020, data2021, data2022,
@@ -70,17 +80,7 @@ car_registration$maker[car_registration$maker == "Bmw"] <- "BMW"
 car_registration$maker[car_registration$maker == "Jac"] <- "JAC"
 car_registration$maker[car_registration$maker == "Mclaren"] <- "McLaren"
 
-# Separate slash-formatted dates from hyphen-formatted dates
-slash_rows <- grepl("/", car_registration$date_reg)
-
-# Parse each format accurately into a single Date vector
-parsed_dates <- rep(as.Date(NA), nrow(car_registration))
-parsed_dates[!slash_rows] <- as.Date(car_registration$date_reg[!slash_rows], format = "%Y-%m-%d")
-parsed_dates[slash_rows]  <- as.Date(car_registration$date_reg[slash_rows],  format = "%d/%m/%Y")
-
-# Save back to car_registration and create the 'year' column
-car_registration$date_reg <- parsed_dates
-head(car_registration$date_reg, 3)
+# Create the 'year' column
 car_registration$year <- as.integer(format(car_registration$date_reg, "%Y"))
 
 # Question 1--------------------------------------------------------------------
