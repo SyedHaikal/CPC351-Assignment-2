@@ -307,7 +307,7 @@ origin_country <- data.frame(brand = c("abarth", "acura", "ak sportscar", "alfa 
                                        "sutton", "suzuki", "tata", "td cars", "tesla", "togg", "toyota",
                                        "tq wuling", "triumph", "vinfast", "volkswagen", "volvo", "weststar maxus",
                                        "xiamen", "xinneng", "xpeng", "yangtse", "zeekr", "zxauto"),
-                             country_of_origin = c ("Italy", "Japan", "United Kingdom", "Italy", "France", "China",
+                             origin_country = c ("Italy", "Japan", "United Kingdom", "Italy", "France", "China",
                                                     "United Kingdom", "United Kingdom", "Germany", "Russia", "United Kingdom",
                                                     "United Kingdom", "China", "China", "United Kingdom", "United Kingdom",
                                                     "China", "Germany", "Malaysia", "Germany", "Malaysia", "United States",
@@ -334,6 +334,8 @@ origin_country <- data.frame(brand = c("abarth", "acura", "ak sportscar", "alfa 
                                                     "Vietnam", "Germany", "Sweden", "China", "China", "China", "China",
                                                     "China", "China", "China"))
 
+print(origin_country)
+
 brand2019_origin <- left_join(brand2019, origin_country, by = "brand")
 
 brand2020_origin <- left_join(brand2020, origin_country, by = "brand")
@@ -350,21 +352,21 @@ brand2025_origin <- left_join(brand2025, origin_country, by = "brand")
 
 brand2026_origin <- left_join(brand2026, origin_country, by = "brand")
 
-country2019 <- c(table(brand2019_origin$country_of_origin))
+country2019 <- c(table(brand2019_origin$origin_country))
 
-country2020 <- c(table(brand2020_origin$country_of_origin))
+country2020 <- c(table(brand2020_origin$origin_country))
 
-country2021 <- c(table(brand2021_origin$country_of_origin))
+country2021 <- c(table(brand2021_origin$origin_country))
 
-country2022 <- c(table(brand2022_origin$country_of_origin))
+country2022 <- c(table(brand2022_origin$origin_country))
 
-country2023 <- c(table(brand2023_origin$country_of_origin))
+country2023 <- c(table(brand2023_origin$origin_country))
 
-country2024 <- c(table(brand2024_origin$country_of_origin))
+country2024 <- c(table(brand2024_origin$origin_country))
 
-country2025 <- c(table(brand2025_origin$country_of_origin))
+country2025 <- c(table(brand2025_origin$origin_country))
 
-country2026 <- c(table(brand2026_origin$country_of_origin))
+country2026 <- c(table(brand2026_origin$origin_country))
 
 percent2019 <- round(country2019/sum(country2019)*100, 4)
 
