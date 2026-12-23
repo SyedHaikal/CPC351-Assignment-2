@@ -1,28 +1,21 @@
-# CPC351 Assignment 02 - Question 4
+
+# Question 4--------------------------------------------------------------------
 
 library(dplyr)
 library(ggplot2)
 
-# Pick any of 8 csv.file to set the working directory.
-if (interactive()) setwd(dirname(file.choose()))
-
 # 4(a) Fuel types---
 # I included Rakan Niaga registerationa in the natioanl total.
 fuel_data <- data.frame()
+
 for (i in 2019:2026) {
-  car <- read.csv(paste0("cars_", i, ".csv"))
-  
-  # Only the 2024 file uses day first.
-  if (i == 2024) {
-    car$date_reg <- as.Date(car$date_reg, "%d/%m/%Y")
-  } else {
-    car$date_reg <- as.Date(car$date_reg, "%Y-%m-%d")
-  }
+  car <- subset(car_registration, year == i)
+
   car$month <- as.numeric(format(car$date_reg, "%m"))
-  
+
   # Keeping the Jan-Oct counts here avoids reading the files angain in Q4(c).
   fuel_count <- group_by(car, fuel) %>%
-    summarise(count = n(), jan_oct = sum(month <= 10))
+    summarise(count = n(), jan_oct = sum(month <= 10, na.rm = TRUE))
   fuel_count$year <- i
   fuel_data <- rbind(fuel_data, fuel_count)
 }
