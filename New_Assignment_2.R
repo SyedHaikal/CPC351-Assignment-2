@@ -96,173 +96,335 @@ state_year_tbl <- table(car_registration$state, car_registration$year)
 print(state_year_tbl)
 
 # Set default bar plot visual settings
-par(mar = c(5, 7, 4, 2))
+default_par <- par(no.readonly = TRUE)
+par(mar = c(5, 9, 4, 2))
 options(scipen = 999)
 
 # 2019
 state2019 <- sort(state_year_tbl[, "2019"])
+cols2019 <- ifelse(names(state2019) == "Rakan Niaga", 
+                   "darkorange", "steelblue")
 bp1 <- barplot(state2019, horiz=TRUE, 
-              xlab="Total Count",
-              main="Registered Vehicles by States/Rakan Niaga in 2019",
+              xlab="Number of Registered Vehicles (Count)",
+              main="Registered Vehicles by States / Rakan Niaga
+                    \n(January-December 2019)",
               las=1,
               cex.names=0.8,
-              col=rainbow(length(state2019)),
+              col= cols2019,
               xlim = c(0, max(state2019) * 1.15)
 )
 text(x = state2019,
      y = bp1,
-     labels = state2019,
+     labels = format(state2019, big.mark = ",", trim= TRUE),
      pos = 4,
      cex = 0.8)
+legend("bottomright", legend = c("Rakan Niaga", "State JPJ Office"),
+       fill = c("darkorange", "steelblue"), bty = "n", cex = 0.8)
 
 # 2020
 state2020 <- sort(state_year_tbl[, "2020"])
+cols2020 <- ifelse(names(state2020) == "Rakan Niaga", 
+                   "darkorange", "steelblue")
 bp2 <- barplot(state2020, horiz=TRUE, 
-               xlab="Total Count",
-               main="Registered Vehicles by States/Rakan Niaga in 2020",
+               xlab="Number of Registered Vehicles (Count)",
+               main="Registered Vehicles by States / Rakan Niaga
+                    \n(January-December 2020)",
                las=1,
                cex.names=0.8,
-               col=rainbow(length(state2020)),
+               col= cols2020,
                xlim = c(0, max(state2020) * 1.15)
 )
 text(x = state2020,
      y = bp2,
-     labels = state2020,
+     labels = format(state2020, big.mark = ",", trim= TRUE),
      pos = 4,
      cex = 0.8)
+legend("bottomright", legend = c("Rakan Niaga", "State JPJ Office"),
+       fill = c("darkorange", "steelblue"), bty = "n", cex = 0.8)
 
 # 2021
 state2021 <- sort(state_year_tbl[, "2021"])
+cols2021 <- ifelse(names(state2021) == "Rakan Niaga", 
+                   "darkorange", "steelblue")
 bp3 <- barplot(state2021, horiz=TRUE, 
-               xlab="Total Count",
-               main="Registered Vehicles by States/Rakan Niaga in 2021",
+               xlab="Number of Registered Vehicles (Count)",
+               main="Registered Vehicles by States / Rakan Niaga
+                    \n(January-December 2021)",
                las=1,
                cex.names=0.8,
-               col=rainbow(length(state2021)),
+               col= cols2021,
                xlim = c(0, max(state2021) * 1.15)
 )
 text(x = state2021,
      y = bp3,
-     labels = state2021,
+     labels = format(state2021, big.mark = ",", trim= TRUE),
      pos = 4,
      cex = 0.8)
+legend("bottomright", legend = c("Rakan Niaga", "State JPJ Office"),
+       fill = c("darkorange", "steelblue"), bty = "n", cex = 0.8)
 
 # 2022
 state2022 <- sort(state_year_tbl[, "2022"])
+cols2022 <- ifelse(names(state2022) == "Rakan Niaga", 
+                   "darkorange", "steelblue")
 bp4 <- barplot(state2022, horiz=TRUE, 
-               xlab="Total Count",
-               main="Registered Vehicles by States/Rakan Niaga in 2022",
+               xlab="Number of Registered Vehicles (Count)",
+               main="Registered Vehicles by States / Rakan Niaga
+                    \n(January-December 2022)",
                las=1,
                cex.names=0.8,
-               col=rainbow(length(state2022)),
+               col= cols2022,
                xlim = c(0, max(state2022) * 1.15)
 )
 text(x = state2022,
      y = bp4,
-     labels = state2022,
+     labels = format(state2022, big.mark = ",", trim= TRUE),
      pos = 4,
      cex = 0.8)
+legend("bottomright", legend = c("Rakan Niaga", "State JPJ Office"),
+       fill = c("darkorange", "steelblue"), bty = "n", cex = 0.8)
 
 # 2023
 state2023 <- sort(state_year_tbl[, "2023"])
+cols2023 <- ifelse(names(state2023) == "Rakan Niaga", 
+                   "darkorange", "steelblue")
 bp5 <- barplot(state2023, horiz=TRUE, 
-               xlab="Total Count",
-               main="Registered Vehicles by States/Rakan Niaga in 2023",
+               xlab="Number of Registered Vehicles (Count)",
+               main="Registered Vehicles by States / Rakan Niaga
+                    \n(January-December 2023)",
                las=1,
                cex.names=0.8,
-               col=rainbow(length(state2023)),
+               col= cols2023,
                xlim = c(0, max(state2023) * 1.15)
 )
 text(x = state2023,
-     y = bp15,
-     labels = state2023,
+     y = bp5,
+     labels = format(state2023, big.mark = ",", trim= TRUE),
      pos = 4,
      cex = 0.8)
+legend("bottomright", legend = c("Rakan Niaga", "State JPJ Office"),
+       fill = c("darkorange", "steelblue"), bty = "n", cex = 0.8)
 
 # 2024
 state2024 <- sort(state_year_tbl[, "2024"])
+cols2024 <- ifelse(names(state2024) == "Rakan Niaga", 
+                   "darkorange", "steelblue")
 bp6 <- barplot(state2024, horiz=TRUE, 
-               xlab="Total Count",
-               main="Registered Vehicles by States/Rakan Niaga in 2024",
+               xlab="Number of Registered Vehicles (Count)",
+               main="Registered Vehicles by States / Rakan Niaga
+                    \n(January-December 2024)",
                las=1,
                cex.names=0.8,
-               col=rainbow(length(state2024)),
+               col= cols2024,
                xlim = c(0, max(state2024) * 1.15)
 )
 text(x = state2024,
      y = bp6,
-     labels = state2024,
+     labels = format(state2024, big.mark = ",", trim= TRUE),
      pos = 4,
      cex = 0.8)
+legend("bottomright", legend = c("Rakan Niaga", "State JPJ Office"),
+       fill = c("darkorange", "steelblue"), bty = "n", cex = 0.8)
 
 # 2025
 state2025 <- sort(state_year_tbl[, "2025"])
+cols2025 <- ifelse(names(state2025) == "Rakan Niaga", 
+                   "darkorange", "steelblue")
 bp7 <- barplot(state2025, horiz=TRUE, 
-               xlab="Total Count",
-               main="Registered Vehicles by States/Rakan Niaga in 2025",
+               xlab="Number of Registered Vehicles (Count)",
+               main="Registered Vehicles by States / Rakan Niaga
+                    \n(January-December 2025)",
                las=1,
                cex.names=0.8,
-               col=rainbow(length(state2025)),
+               col= cols2025,
                xlim = c(0, max(state2025) * 1.15)
 )
 text(x = state2025,
      y = bp7,
-     labels = state2025,
+     labels = format(state2025, big.mark = ",", trim= TRUE),
      pos = 4,
      cex = 0.8)
+legend("bottomright", legend = c("Rakan Niaga", "State JPJ Office"),
+       fill = c("darkorange", "steelblue"), bty = "n", cex = 0.8)
 
 # 2026
 state2026 <- sort(state_year_tbl[, "2026"])
+cols2026 <- ifelse(names(state2026) == "Rakan Niaga", 
+                   "darkorange", "steelblue")
 bp8 <- barplot(state2026, horiz=TRUE, 
-               xlab="Total Count",
-               main="Registered Vehicles by States/Rakan Niaga in 2026",
+               xlab="Number of Registered Vehicles (Count)",
+               main="Registered Vehicles by States / Rakan Niaga
+                    \n(January-October 2026)",
                las=1,
                cex.names=0.8,
-               col=rainbow(length(state2026)),
+               col= cols2026,
                xlim = c(0, max(state2026) * 1.15)
 )
 text(x = state2026,
      y = bp8,
-     labels = state2026,
+     labels = format(state2026, big.mark = ",", trim= TRUE),
      pos = 4,
      cex = 0.8)
+legend("bottomright", legend = c("Rakan Niaga", "State JPJ Office"),
+       fill = c("darkorange", "steelblue"), bty = "n", cex = 0.8)
+
+par(default_par)
 
 # Question 2--------------------------------------------------------------------
+brand_cols <- c("Perodua" = "steelblue", "Proton" = "darkorange",
+                "Honda" = "olivedrab", "Toyota" = "indianred",
+                "Volvo" = "darkcyan", "BMW" = "orchid",
+                "Mercedes Benz" = "sienna")
+
 # 2019
 penangBrand2019 <- table(car_registration$maker[car_registration$state == "Pulau Pinang" & car_registration$year == 2019])
 penangBrand2019 <- sort(penangBrand2019, decreasing = TRUE)
 penangBrand2019 <- head(penangBrand2019, 5)
 
-print(penangBrand2019)
-label1 <- paste0("  ", names(penangBrand2019), "\n", penangBrand2019, "  ")
-pie(penangBrand2019, labels = label1, radius = 0.9,
-    main = "Top 5 Brand Registered in Penang by 2019")
+percent2019 <- round(100 * penangBrand2019 / sum(penangBrand2019), 1)
+label1 <- paste0(names(penangBrand2019), "\n", 
+                 format(penangBrand2019, big.mark = ",", trim = TRUE), 
+                 " vehicles (", percent2019, "%)")
+pie(penangBrand2019, labels = label1, radius = 0.8,
+    col = brand_cols[names(penangBrand2019)],
+    main = "Top 5 Brand Registered in Penang in 2019
+            \n(Share Among Top 5 Brands)")
 
 # 2020
 penangBrand2020 <- table(car_registration$maker[car_registration$state == "Pulau Pinang" & car_registration$year == 2020])
 penangBrand2020 <- sort(penangBrand2020, decreasing = TRUE)
 penangBrand2020 <- head(penangBrand2020, 5)
 
-print(penangBrand2020)
-label2 <- paste0("  ", names(penangBrand2020), "\n", penangBrand2020, "  ")
-pie(penangBrand2020, labels = label2, radius = 0.9,
-    main = "Top 5 Brand Registered in Penang by 2020")
+percent2020 <- round(100 * penangBrand2020 / sum(penangBrand2020), 1)
+label2 <- paste0(names(penangBrand2020), "\n", 
+                 format(penangBrand2020, big.mark = ",", trim = TRUE), 
+                 " vehicles (", percent2020, "%)")
+pie(penangBrand2020, labels = label2, radius = 0.8,
+    col = brand_cols[names(penangBrand2020)],
+    main = "Top 5 Brand Registered in Penang in 2020
+            \n(Share Among Top 5 Brands)")
 
 # 2021
 penangBrand2021 <- table(car_registration$maker[car_registration$state == "Pulau Pinang" & car_registration$year == 2021])
 penangBrand2021 <- sort(penangBrand2021, decreasing = TRUE)
 penangBrand2021 <- head(penangBrand2021, 5)
 
-print(penangBrand2021)
-label3 <- paste0("  ", names(penangBrand2021), "\n", penangBrand2021, "  ")
-pie(penangBrand2021, labels = label3, radius = 0.9,
-    main = "Top 5 Brand Registered in Penang by 2021")
+percent2021 <- round(100 * penangBrand2021 / sum(penangBrand2021), 1)
+label3 <- paste0(names(penangBrand2021), "\n", 
+                 format(penangBrand2021, big.mark = ",", trim = TRUE), 
+                 " vehicles (", percent2021, "%)")
+pie(penangBrand2021, labels = label3, radius = 0.8,
+    col = brand_cols[names(penangBrand2021)],
+    main = "Top 5 Brand Registered in Penang in 2021
+            \n(Share Among Top 5 Brands)")
 
 # Question 3--------------------------------------------------------------------
 
 
 
 # Question 4--------------------------------------------------------------------
+
+
+library(dplyr)
+library(ggplot2)
+
+# 4(a) Fuel types---
+# I included Rakan Niaga registerationa in the natioanl total.
+fuel_data <- data.frame()
+
+for (i in 2019:2026) {
+  car <- subset(car_registration, year == i)
+
+  car$month <- as.numeric(format(car$date_reg, "%m"))
+
+  # Keeping the Jan-Oct counts here avoids reading the files angain in Q4(c).
+  fuel_count <- group_by(car, fuel) %>%
+    summarise(count = n(), jan_oct = sum(month <= 10, na.rm = TRUE))
+  fuel_count$year <- i
+  fuel_data <- rbind(fuel_data, fuel_count)
+}
+
+# Check which fuel labels appear in each year.
+print(xtabs(count ~ fuel + year, data = fuel_data))
+type <- tolower(trimws(fuel_data$fuel))
+#The label 'other' doesn't show us the car use petrol.
+fuel_data$group <- "Unspecified"
+
+# Petrol hybrids and cars that run on both petrol and gas still use petrol.
+fuel_data$group[type == "petrol"] <- "Petrol"
+fuel_data$group[type == "hybrid_petrol"] <- "Petrol hybrid"
+fuel_data$group[type %in% c("petrol_ng", "petrol_lng")] <- "Petrol + gas"
+fuel_data$group[type %in% c("diesel", "greendiesel")] <- "Diesel"
+fuel_data$group[type == "electric"] <- "Electric"
+
+# I grouped these four fuels together because each had very few registrations.
+rare <- c("diesel_ng", "greendiesel_ng", "hybrid_diesel", "hydrogen")
+fuel_data$group[type %in% rare] <- "Other non-petrol"
+fuel_labels <- group_by(fuel_data, fuel, group) %>%
+  summarise(count = sum(count), .groups = "drop")
+print(as.data.frame(fuel_labels))
+
+# 4(b) Annual counts and percentages-----
+# Calculate the percentages before filtering so the yearly total includes all cars.
+fuel_year <- group_by(fuel_data, year, group) %>%
+  summarise(count = sum(count), .groups = "drop") %>%
+  group_by(year) %>%
+  mutate(total = sum(count), percentage = count / total * 100) %>%
+  ungroup()
+print(xtabs(count ~ year + group, data = fuel_year))
+print(round(xtabs(percentage ~ year + group, data = fuel_year), 4))
+
+groups <- c("Diesel", "Electric", "Other non-petrol")
+non_petrol <- subset(fuel_year, group %in% groups)
+annual <- group_by(non_petrol, year) %>%
+  summarise(total = first(total), count = sum(count), percentage = sum(percentage))
+print(as.data.frame(annual))
+
+# Each bar represents the breakdown by fuel, with the total on top.
+fuel_colours <- c("steelblue4", "seagreen", "darkorange3")
+graph1 <- ggplot(non_petrol) +
+  aes(x = year, y = count) +
+  geom_col(aes(fill = group)) +
+  geom_text(data = annual, aes(label = count),
+            vjust = -0.3, size = 3.5) +
+  scale_fill_manual(values = fuel_colours) +
+  scale_x_continuous(breaks = 2019:2026) +
+  labs(title = "Non-petrol vehicle registrations in Malaysia",
+       x = "Year", y = "Number of registrations", fill = "Fuel type",
+       caption = "Labels show non-petrol totals. 2026 covers January to October only.") +
+  theme_minimal() + theme(legend.position = "bottom")
+print(graph1)
+ggsave("Q4_Count_Simple.png", graph1, width = 9, height = 4.7, bg ="white" )
+
+#Each line show the group's share of all registrations that year.
+graph2 <- ggplot(non_petrol) +
+  aes(x = year, y = percentage, colour = group) +
+  geom_line(linewidth = 1) +
+  geom_point(aes(shape = group), size = 3) +
+  scale_colour_manual(values = fuel_colours) +
+  scale_x_continuous(breaks = 2019:2026) +
+  labs(title = "Non-petrol share of vehicle registrations in Malaysia",
+       x = "Year", y = "Share of all registrations (%)",
+       colour = "Fuel type", shape = "Fuel type",
+       caption = "Other non-petrol fuels stayed below 0.002% each year. 2026 covers January to October only.") +
+  theme_minimal() + theme(legend.position = "bottom")
+print(graph2)
+ggsave("Q4_Percentage_Simple.png", graph2, width = 9, height = 4.7, bg = "white")
+
+# 4(c) Compare 2025 and 2026.
+#The file only goes up to OCT.,so I used the same months for 2025.
+recent <- subset(fuel_data, year %in% c(2025, 2026))
+comparison <- group_by(recent, year) %>%
+  summarise(total = sum(jan_oct),
+            diesel = sum(jan_oct[group == "Diesel"]),
+            electric = sum(jan_oct[group == "Electric"]),
+            non_petrol = sum(jan_oct[group %in% groups]))
+comparison$percentage <- comparison$non_petrol / comparison$total * 100
+print(as.data.frame(comparison))
+
+# Percentage increase in non-petrol registrations
+growth <- (comparison$non_petrol[2] / comparison$non_petrol[1] - 1) * 100
+print(round(growth, 2))
 
 
 
