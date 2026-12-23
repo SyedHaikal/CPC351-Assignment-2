@@ -430,6 +430,8 @@ print(round(growth, 2))
 
 # Question 5--------------------------------------------------------------------
 
+# Data frames storing car brands
+
 brand2019 <- data.frame(brand = c(tolower(car_registration$maker[car_registration$year==2019])))
 
 brand2020 <- data.frame(brand = c(tolower(car_registration$maker[car_registration$year==2020])))
@@ -445,6 +447,8 @@ brand2024 <- data.frame(brand = c(tolower(car_registration$maker[car_registratio
 brand2025 <- data.frame(brand = c(tolower(car_registration$maker[car_registration$year==2025])))
 
 brand2026 <- data.frame(brand = c(tolower(car_registration$maker[car_registration$year==2026])))
+
+# Mapping the car brands to their respective country of origins
 
 origin_country <- data.frame(brand = c("abarth", "acura", "ak sportscar", "alfa romeo", "alpine", "allenbus",
                                        "ariel leader", "aston martin", "audi", "aurus", "austin", "aveling barford",
@@ -496,7 +500,10 @@ origin_country <- data.frame(brand = c("abarth", "acura", "ak sportscar", "alfa 
                                                     "Vietnam", "Germany", "Sweden", "China", "China", "China", "China",
                                                     "China", "China", "China"))
 
+# Show the mapped car brand
 print(origin_country)
+
+# Joining the car brand data frames with car brand country of origin mapping data frame
 
 brand2019_origin <- left_join(brand2019, origin_country, by = "brand")
 
@@ -514,6 +521,26 @@ brand2025_origin <- left_join(brand2025, origin_country, by = "brand")
 
 brand2026_origin <- left_join(brand2026, origin_country, by = "brand")
 
+# Checking whether the new data frames has any NA values
+
+sum(is.na(brand2019_origin))
+
+sum(is.na(brand2020_origin))
+
+sum(is.na(brand2021_origin))
+
+sum(is.na(brand2022_origin))
+
+sum(is.na(brand2023_origin))
+
+sum(is.na(brand2024_origin))
+
+sum(is.na(brand2025_origin))
+
+sum(is.na(brand2026_origin))
+
+# Creating frequency tables for the new data frames
+
 country2019 <- c(table(brand2019_origin$origin_country))
 
 country2020 <- c(table(brand2020_origin$origin_country))
@@ -529,6 +556,8 @@ country2024 <- c(table(brand2024_origin$origin_country))
 country2025 <- c(table(brand2025_origin$origin_country))
 
 country2026 <- c(table(brand2026_origin$origin_country))
+
+# Calculating the percentage of car registration for each country of origin from  2019 to 2026
 
 percent2019 <- round(country2019/sum(country2019)*100, 4)
 
@@ -546,6 +575,8 @@ percent2025 <- round(country2025/sum(country2025)*100, 4)
 
 percent2026 <- round(country2026/sum(country2026)*100, 4)
 
+# Plotting the bar chart to show the percentage of car registration by country of origin from 2019 to 2026
+
 par(mar = c(8, 4, 4, 2))
 
 bpCountry2019 <- barplot(percent2019, 
@@ -555,7 +586,7 @@ bpCountry2019 <- barplot(percent2019,
                          xlab = "Country of Origin",
                          ylab = "Percentage of Registered Vehicle",
                          ylim = c(0, max(percent2019) * 1.15),
-                         main = "Total Vehicle Registered by Country of Origin in 2019",
+                         main = "Total Vehicle Registered by Country of Origin (January-December 2019)",
                          col=rainbow(length(country2019)))
 
 text(x = bpCountry2019, y = percent2019, labels = paste0(percent2019, "%"), pos = 3, cex = 0.5)
@@ -567,7 +598,7 @@ bpCountry2020 <- barplot(percent2020,
                          xlab = "Country of Origin",
                          ylab = "Percentage of Registered Vehicle",
                          ylim = c(0, max(percent2020) * 1.15),
-                         main = "Total Vehicle Registered by Country of Origin in 2020",
+                         main = "Total Vehicle Registered by Country of Origin (January-December 2020)",
                          col=rainbow(length(country2020)))
 
 text(x = bpCountry2020, y = percent2020, labels = paste0(percent2020, "%"), pos = 3, cex = 0.5)
@@ -579,7 +610,7 @@ bpCountry2021 <- barplot(percent2021,
                          xlab = "Country of Origin",
                          ylab = "Percentage of Registered Vehicle",
                          ylim = c(0, max(percent2021) * 1.15),
-                         main = "Total Vehicle Registered by Country of Origin in 2021",
+                         main = "Total Vehicle Registered by Country of Origin (January-December 2021)",
                          col=rainbow(length(country2021)))
 
 text(x = bpCountry2021, y = percent2021, labels = paste0(percent2021, "%"), pos = 3, cex = 0.5)
@@ -591,7 +622,7 @@ bpCountry2022 <- barplot(percent2022,
                          xlab = "Country of Origin",
                          ylab = "Percentage of Registered Vehicle",
                          ylim = c(0, max(percent2022) * 1.15),
-                         main = "Total Vehicle Registered by Country of Origin in 2022",
+                         main = "Total Vehicle Registered by Country of Origin (January-December 2022)",
                          col=rainbow(length(country2022)))
 
 text(x = bpCountry2022, y = percent2022, labels = paste0(percent2022, "%"), pos = 3, cex = 0.5)
@@ -603,7 +634,7 @@ bpCountry2023 <- barplot(percent2023,
                          xlab = "Country of Origin",
                          ylab = "Percentage of Registered Vehicle",
                          ylim = c(0, max(percent2023) * 1.15),
-                         main = "Total Vehicle Registered by Country of Origin in 2023",
+                         main = "Total Vehicle Registered by Country of Origin (January-December 2023)",
                          col=rainbow(length(country2023)))
 
 text(x = bpCountry2023, y = percent2023, labels = paste0(percent2023, "%"), pos = 3, cex = 0.5)
@@ -615,7 +646,7 @@ bpCountry2024 <- barplot(percent2024,
                          xlab = "Country of Origin",
                          ylab = "Percentage of Registered Vehicle",
                          ylim = c(0, max(percent2024) * 1.15),
-                         main = "Total Vehicle Registered by Country of Origin in 2024",
+                         main = "Total Vehicle Registered by Country of Origin (January-December 2024)",
                          col=rainbow(length(country2024)))
 
 text(x = bpCountry2024, y = percent2024, labels = paste0(percent2024, "%"), pos = 3, cex = 0.5)
@@ -628,7 +659,7 @@ bpCountry2025 <- barplot(percent2025,
                          xlab = "Country of Origin",
                          ylab = "Percentage of Registered Vehicle",
                          ylim = c(0, max(percent2025) * 1.15),
-                         main = "Total Vehicle Registered by Country of Origin in 2025",
+                         main = "Total Vehicle Registered by Country of Origin (January-December 2025)",
                          col=rainbow(length(country2025)))
 
 text(x = bpCountry2025, y = percent2025, labels = paste0(percent2025, "%"), pos = 3, cex = 0.5)
@@ -641,10 +672,12 @@ bpCountry2026 <- barplot(percent2026,
                          xlab = "Country of Origin",
                          ylab = "Percentage of Registered Vehicle",
                          ylim = c(0, max(percent2026) * 1.15),
-                         main = "Total Vehicle Registered by Country of Origin in 2026",
+                         main = "Total Vehicle Registered by Country of Origin (January-October 2026)",
                          col=rainbow(length(country2026)))
 
 text(x = bpCountry2026, y = percent2026, labels = paste0(percent2026, "%"), pos = 3, cex = 0.5)
+
+# Temporary data frames to store country alongside the percentage of car registering originating from the country for 2019 and 2026
 
 temp2019 <- data.frame(
   country = names(percent2019),
@@ -656,6 +689,8 @@ temp2026 <- data.frame(
   percent_2026 = as.numeric(percent2026)
 )
 
+# Calculate the change from 2019 to 2026
+
 change_2019_2026 <- full_join(temp2019, temp2026, by = "country") %>%
   replace_na(list(percent_2019 = 0, percent_2026 = 0)) %>%
   mutate(
@@ -663,10 +698,16 @@ change_2019_2026 <- full_join(temp2019, temp2026, by = "country") %>%
   ) %>%
   arrange((desc(percent_change)))
 
+print(change_2019_2026)
+
+# Determine which country has the largest gain and steep decline from 2019 to 2026
+
 largest_gain <- max(change_2019_2026$percent_change)
 
 steep_decline <- min(change_2019_2026$percent_change)
 
-print(paste("Country with the largest percentage gain in the 2019 to 2026 period: ", change_2019_2026$country[change_2019_2026$percent_change==largest_gain]))
+print(paste("Country with the largest percentage gain in the 2019 to 2026 period:", change_2019_2026$country[change_2019_2026$percent_change==largest_gain], ";",
+            "Change:", largest_gain, "percentage points."))
 
-print(paste("Country with steep decline in the 2019 to 2026 period: ", change_2019_2026$country[change_2019_2026$percent_change==steep_decline]))
+print(paste("Country with steep decline in the 2019 to 2026 period: ", change_2019_2026$country[change_2019_2026$percent_change==steep_decline], ";",
+            "Change:", steep_decline, "percentage points."))
