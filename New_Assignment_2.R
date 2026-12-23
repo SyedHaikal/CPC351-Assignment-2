@@ -521,7 +521,7 @@ brand2025_origin <- left_join(brand2025, origin_country, by = "brand")
 
 brand2026_origin <- left_join(brand2026, origin_country, by = "brand")
 
-# Checking whether the new data frames has any NA values
+# Checking whether the car brand with country of origin data frames has any NA values
 
 sum(is.na(brand2019_origin))
 
@@ -539,7 +539,7 @@ sum(is.na(brand2025_origin))
 
 sum(is.na(brand2026_origin))
 
-# Creating frequency tables for the new data frames
+# Creating frequency tables for the car brand with country of origin data frames
 
 country2019 <- c(table(brand2019_origin$origin_country))
 
