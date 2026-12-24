@@ -381,7 +381,7 @@ bp<-barplot(x$registrations, names.arg = x$colour,
         xlab = "Colour",
         ylab = "Registration",
         ylim = c(0,max(x$registrations)*1.2),
-        col = c("gray90","black", "grey", "#c0c0c0","red", "brown"),
+        col = c("gray90","black", "grey", "#c0c0c0","red", "blue"),
         border = "black")
 text(bp, x$registrations, labels = x$registrations, pos = 3)
 
