@@ -377,7 +377,7 @@ Southern <- subset(colour_counts, colour_counts$region=="Southern")
 #barplot based on top 6
 x<-head(central, 6)
 bp<-barplot(x$registrations, names.arg = x$colour,
-        main = "Fav Colour for Central Region",
+        main = "Favourite Colour for Central Region",
         xlab = "Colour",
         ylab = "Registration",
         ylim = c(0,max(x$registrations)*1.2),
@@ -387,7 +387,7 @@ text(bp, x$registrations, labels = x$registrations, pos = 3)
 
 x<-head(East_Coast, 6)
 bp<-barplot(x$registrations, names.arg = x$colour,
-            main = "Fav Colour for East Coast Region",
+            main = "Favourite Colour for East Coast Region",
             xlab = "Colour",
             ylab = "Registration",
             ylim = c(0,max(x$registrations)*1.2),
@@ -397,7 +397,7 @@ text(bp, x$registrations, labels = x$registrations, pos = 3)
 
 x<-head(East_Malaysia, 6)
 bp<-barplot(x$registrations, names.arg = x$colour,
-            main = "Fav Colour for East Malaysia Region",
+            main = "Favourite Colour for East Malaysia Region",
             xlab = "Colour",
             ylab = "Registration",
             ylim = c(0,max(x$registrations)*1.2),
@@ -407,7 +407,7 @@ text(bp, x$registrations, labels = x$registrations, pos = 3)
 
 x<-head(Northern, 6)
 bp<-barplot(x$registrations, names.arg = x$colour,
-            main = "Fav Colour for Northern Region",
+            main = "Favourite Colour for Northern Region",
             xlab = "Colour",
             ylab = "Registration",
             ylim = c(0,max(x$registrations)*1.2),
@@ -417,7 +417,7 @@ text(bp, x$registrations, labels = x$registrations, pos = 3)
 
 x<-head(Southern, 6)
 bp<-barplot(x$registrations, names.arg = x$colour,
-            main = "Fav Colour for Southern Region",
+            main = "Favourite Colour for Southern Region",
             xlab = "Colour",
             ylab = "Registration",
             ylim = c(0,max(x$registrations)*1.2),
