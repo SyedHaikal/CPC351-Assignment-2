@@ -3,6 +3,7 @@ setwd("C:/Users/usedr/Documents/Year 3 Sem 1/CPC351/Assignment 2 Local")
 
 library(dplyr)
 library(tidyr)
+library(ggplot2)
 
 # Read each dataset and treat empty cells as NA
 data2019 <- read.csv("cars_2019.csv", na.strings = c("", "NA", " "), strip.white = TRUE)
@@ -319,15 +320,109 @@ pie(penangBrand2021, labels = label3, radius = 0.8,
             \n(Share Among Top 5 Brands)")
 
 # Question 3--------------------------------------------------------------------
+#Take only the state
+state_df <- car_registration[car_registration$state != "rakan niaga", ]
+
+#Create new region column
+state_df$region <- NA_character_
+
+#naming each row region based on the state
+state_df$region[state_df$state %in% c(
+  "perlis", "kedah", "pulau pinang", "penang", "perak"
+)] <- "Northern"
+
+state_df$region[state_df$state %in% c(
+  "selangor", "kuala lumpur", "putrajaya", "negeri sembilan"
+)] <- "Central"
+
+state_df$region[state_df$state %in% c(
+  "pahang", "terengganu", "kelantan"
+)] <- "East Coast"
+
+state_df$region[state_df$state %in% c(
+  "melaka", "johor"
+)] <- "Southern"
+
+state_df$region[state_df$state %in% c(
+  "sarawak", "sabah", "labuan"
+)] <- "East Malaysia"
+
+#count each region and coloue couple
+colour_counts <- as.data.frame(
+  table(state_df$region, state_df$colour),
+  stringsAsFactors = FALSE
+)
+
+#change column name
+names(colour_counts) <- c(
+  "region", "colour", "registrations"
+)
+
+#Descending orders
+colour_counts <- colour_counts[
+  order(-colour_counts$registrations),
+]
+
+#devide the datasets into eacg region own dataset
+central <- subset(colour_counts, colour_counts$region=="Central")
+East_Coast <- subset(colour_counts, colour_counts$region=="East Coast")
+East_Malaysia <- subset(colour_counts, colour_counts$region=="East Malaysia")
+Northern <- subset(colour_counts, colour_counts$region=="Northern")
+Southern <- subset(colour_counts, colour_counts$region=="Southern")
 
 
+#barplot based on top 6
+x<-head(central, 6)
+bp<-barplot(x$registrations, names.arg = x$colour,
+        main = "Fav Colour for Central Region",
+        xlab = "Colour",
+        ylab = "Registration",
+        ylim = c(0,max(x$registrations)*1.2),
+        col = c("gray90","black", "grey", "#c0c0c0","red", "brown"),
+        border = "black")
+text(bp, x$registrations, labels = x$registrations, pos = 3)
+
+x<-head(East_Coast, 6)
+bp<-barplot(x$registrations, names.arg = x$colour,
+            main = "Fav Colour for East Coast Region",
+            xlab = "Colour",
+            ylab = "Registration",
+            ylim = c(0,max(x$registrations)*1.2),
+            col = c("gray90","black", "grey","red","#c0c0c0", "blue"),
+            border = "black")
+text(bp, x$registrations, labels = x$registrations, pos = 3)
+
+x<-head(East_Malaysia, 6)
+bp<-barplot(x$registrations, names.arg = x$colour,
+            main = "Fav Colour for East Malaysia Region",
+            xlab = "Colour",
+            ylab = "Registration",
+            ylim = c(0,max(x$registrations)*1.2),
+            col = c("gray90","black", "#c0c0c0","brown","grey", "red"),
+            border = "black")
+text(bp, x$registrations, labels = x$registrations, pos = 3)
+
+x<-head(Northern, 6)
+bp<-barplot(x$registrations, names.arg = x$colour,
+            main = "Fav Colour for Northern Region",
+            xlab = "Colour",
+            ylab = "Registration",
+            ylim = c(0,max(x$registrations)*1.2),
+            col = c("gray90","black", "grey","#c0c0c0","red", "blue"),
+            border = "black")
+text(bp, x$registrations, labels = x$registrations, pos = 3)
+
+x<-head(Southern, 6)
+bp<-barplot(x$registrations, names.arg = x$colour,
+            main = "Fav Colour for Southern Region",
+            xlab = "Colour",
+            ylab = "Registration",
+            ylim = c(0,max(x$registrations)*1.2),
+            col = c("gray90","black", "#c0c0c0","grey","red", "brown"),
+            border = "black")
+text(bp, x$registrations, labels = x$registrations, pos = 3)
 
 # Question 4--------------------------------------------------------------------
-
-
-library(dplyr)
-library(ggplot2)
-
 # 4(a) Fuel types---
 # I included Rakan Niaga registerationa in the natioanl total.
 fuel_data <- data.frame()
