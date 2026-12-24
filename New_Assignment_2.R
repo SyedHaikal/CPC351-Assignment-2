@@ -321,31 +321,34 @@ pie(penangBrand2021, labels = label3, radius = 0.8,
 
 # Question 3--------------------------------------------------------------------
 #Take only the state
-state_df <- car_registration[car_registration$state != "rakan niaga", ]
+state_df <- car_registration[car_registration$state != "Rakan Niaga", ]
 
 #Create new region column
 state_df$region <- NA_character_
 
 #naming each row region based on the state
 state_df$region[state_df$state %in% c(
-  "perlis", "kedah", "pulau pinang", "penang", "perak"
+  "Perlis", "Kedah", "Pulau Pinang", "Perak"
 )] <- "Northern"
 
 state_df$region[state_df$state %in% c(
-  "selangor", "kuala lumpur", "putrajaya", "negeri sembilan"
+  "Selangor", "W.P. Kuala Lumpur", "W.P. Putrajaya", "Negeri Sembilan"
 )] <- "Central"
 
 state_df$region[state_df$state %in% c(
-  "pahang", "terengganu", "kelantan"
+  "Pahang", "Terengganu", "Kelantan"
 )] <- "East Coast"
 
 state_df$region[state_df$state %in% c(
-  "melaka", "johor"
+  "Melaka", "Johor"
 )] <- "Southern"
 
 state_df$region[state_df$state %in% c(
-  "sarawak", "sabah", "labuan"
+  "Sarawak", "Sabah", "W.P. Labuan"
 )] <- "East Malaysia"
+
+# Verify for 0 unmapped rows
+sum(is.na(state_df$region))
 
 #count each region and coloue couple
 colour_counts <- as.data.frame(
