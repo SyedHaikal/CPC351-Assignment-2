@@ -1,5 +1,5 @@
 # Make sure every csv file is within the same folder
-setwd("C:/Users/usedr/Documents/Year 3 Sem 1/CPC351/Assignment 2 Local")
+setwd("your_working_directory")
 
 library(dplyr)
 library(tidyr)
